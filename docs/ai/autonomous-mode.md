@@ -196,7 +196,7 @@ Depth scales with the run. Keep implemented ≠ verified ≠ accepted separate i
 
 **Failure- or recovery-heavy run** adds: failure classification · recovery attempts · rerouting · manager failovers · material reviews/interventions and any overrides · quota/host issues and cleanup.
 
-Include in any tier when present: process lessons/improvement candidates and the `routing-evidence.md` rows recorded. Don't drop important state to be brief, and don't pad a simple run with empty sections.
+Include in any tier when present: process lessons/improvement candidates and the `routing-evidence.md` rows recorded. An Opus 5.6 manager follows the written-review text in `model-routing.md` §4. Don't drop important state to be brief, and don't pad a simple run with empty sections.
 
 ## 13. Learning and promotion
 

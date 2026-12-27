@@ -7,7 +7,7 @@
 # then detaches (the cloud session keeps running).
 #
 # Usage: expect scripts/cloud-opus-launch.exp <prompt-file> <model> <log-file>
-#   model is required (e.g. claude-opus-5-5); never rely on a default.
+#   model is required (e.g. claude-opus-5-6); never rely on a default.
 # The prompt MUST pin the pushed branch + exact SHA (STEP 0) — see the doc.
 if {[llength $argv] != 3} { puts stderr "usage: cloud-opus-launch.exp <prompt-file> <model> <log-file>"; exit 2 }
 set promptFile [lindex $argv 0]

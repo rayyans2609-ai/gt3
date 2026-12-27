@@ -70,6 +70,14 @@ Every delegator sends **the minimum sufficient context plus a small safety margi
 
 **Preserve premium-model freshness.** Opus and Sol receive concise packets (objective, material state, relevant evidence, changes made, unresolved contradiction, decision required) and do their own reasoning. They never get worker transcripts to clean up, and they never inherit a support worker's interpretation of a hard problem. Support workers *retrieve facts* for premium models. They do not *conclude* for them. Raw artifacts stay available for anomalies and disputes. Opus rarely needs raw Luna logs, and Luna rarely needs GT3 philosophy.
 
+**Brief additions for Claude Opus 5.6.** Add the matching text to the brief, or apply it yourself when an Opus 5.6 manager does the work directly. Use it only for the work named.
+
+| Work | Text |
+|---|---|
+| Research or document tasks. Not coding, debugging or code review. Put it first in the brief. | "Keep each tool output small. Use narrow search terms and print only the few lines or the one section you need. Widen only if the first look misses. The reader sees only your final answer, not your research, so anything you found and left out is lost to them." |
+| Written reviews, audits and handoffs. Not status updates or routine worker reports. | "Do not set yourself a word, page or item target. Keep each point tight, but never shorten the work by leaving points out: the reader uses it as the full record and will not re-read the sources, so anything omitted is lost to them. Keep any summary short and let the body run as long as the material needs." |
+| Visual work: scenes, UI, pages, illustrations. `SPEC.md` and `docs/reference/creative-tooling.md` still bound the design. | "Make visuals look better." |
+
 ## 5. Acceptance, review and verification
 
 **Acceptance ladder:** self-evidence → deterministic verification → parent acceptance → independent review *only when warranted*. Most work stops within the first three rungs. Worker completion ≠ acceptance, and acceptance does not imply cross-model review.
@@ -234,7 +242,7 @@ GPT-6.1 Sol is the **native manager in Codex**. This is not Sol as execution lea
 | Model | Role under Sol-led | Route (status 2026-10-16, M4) |
 |---|---|---|
 | **GPT-6.1 Sol** | manager: decomposition, allocation, delegation, engineering coordination, integration, evidence assessment, quota and resource choices, scheduling, checkpointing, recovery, handoff. Also does tightly coupled engineering itself | native Codex session; `gpt-6.1-sol` listed |
-| **Claude Opus 5.5** | highest-tier specialist: Anchor Tasks, highest-difficulty engineering, complex integration, high-consequence architecture, unresolved contradictions | `claude-route.sh -m claude-opus-5-5`: INVOCATION VERIFIED |
+| **Claude Opus 5.6** | highest-tier specialist: Anchor Tasks, highest-difficulty engineering, complex integration, high-consequence architecture, unresolved contradictions | `claude-route.sh -m claude-opus-5-6`: UNVERIFIED on 5.6 (the route was INVOCATION VERIFIED on 5.5) |
 | **Claude Sonnet 5.5** | demanding, clearly bounded implementation or debugging where it has an expected advantage over GLM/DeepSeek/Terra | `claude-route.sh -m claude-sonnet-5-5`: INVOCATION VERIFIED |
 | **GLM 5.3 Flash Free** | free bounded implementation capacity (replaced Muse) | `opencode-route.sh -m opencode/glm-5.3-flash-free`: INVOCATION VERIFIED (Intel, 2026-11-01); free-route health applies (§10) |
 | **DeepSeek V4.1 Flash Free** | free bounded implementation reserve (replaced Muse with GLM); bounded debugging | `opencode-route.sh -m opencode/deepseek-v4.1-flash-free`: INVOCATION VERIFIED (Intel, 2026-11-01); free-route health applies (§10) |

@@ -99,7 +99,7 @@ Beside it: `launches.log`, written by the route wrappers (pid, start time, run, 
 ### 4.1 Outgoing seat
 1. Stop dispatching new work.
 2. Reconcile workers. Each one finishes, checkpoints, or is stopped by owned PID (§6.6). Anything still running is listed under Tasks as *transferred*, with its pid, epoch and worktree.
-3. Update the record: what is accepted, unaccepted and in progress, with evidence and next step.
+3. Update the record: what is accepted, unaccepted and in progress, with evidence and next step. An Opus 5.6 manager follows the written-review text in `model-routing.md` §4.
 4. `gt3-run.sh release <run> <seat>`. This is **enforced**: it refuses while launched workers are alive unless `--orphans-listed` is passed, and it records the branch SHA.
 5. Cross-host only: `gt3-run.sh checkpoint <run> --bundle <file>` (or `--transfer` when an authorized push carries it). This marks the record **transferred**. After that, a local reclaim is refused without `--owner-confirmed`.
 
@@ -348,7 +348,7 @@ Vocabulary: PROPOSED · DOCUMENTED · IMPLEMENTED · STATICALLY VERIFIED · INVO
 | Unattended sandboxed Sol manager (V2) | **INVOCATION VERIFIED (M4):** claim → full-mode Luna worker bound `127.0.0.1:5299` (the allow rule lifts sandbox inheritance) → manager `git add`/`commit` → push rejected → release, no prompts. Found and fixed: a `VAR=` prefix or inline nested quoting stops rule matching (fails closed); use `-R/-T` and `@brief` |
 | Interactive Sol manager with owner approvals (V1) | **INVOCATION VERIFIED (M4, owner-run, 2026-10-16):** interactive Codex, default sandbox, per-invocation trust. host-check, claim, Luna read-only delegation via `-R/-T @brief`, and the manager's `git add`/`commit` ran without prompts; push asked the owner (denied); release at e1 (`local/runs/v1-sol`) |
 | Pre-commit main guard | IMPLEMENTED · STATICALLY VERIFIED (throwaway clone: main refused, override allowed, branches unaffected) |
-| `claude-route.sh` Opus / Sonnet / Haiku | INVOCATION VERIFIED · HOST VALIDATED (M4). Intel UNVERIFIED |
+| `claude-route.sh` Opus / Sonnet / Haiku | INVOCATION VERIFIED · HOST VALIDATED (M4, with Opus 5.5). Opus 5.6 and Intel UNVERIFIED |
 | `claude-route.sh -s edit` permission contract, TERM cancel | INVOCATION VERIFIED (M4, Haiku) |
 | `codex-route.sh -s read-only` + `--disable multi_agent` | INVOCATION VERIFIED (M4, Luna low) |
 | `codex-route.sh -s workspace` worker → manager-owned commit | INVOCATION VERIFIED · HOST VALIDATED (M4, Luna low, 2026-10-16): in-worktree edits allowed; main-checkout, home and repo-root writes, `git add`/`commit`, push and network denied; manager committed the diff with its `GT3-Run` trailer |
@@ -381,7 +381,7 @@ Vocabulary: PROPOSED · DOCUMENTED · IMPLEMENTED · STATICALLY VERIFIED · INVO
 | Codex Sol / Terra / Luna (catalog fetched 2026-10-16) | listed. Luna INVOCATION VERIFIED today. Sol/Terra verified historically (Intel) |
 | OpenCode Muse `opencode/muse-spark-1.3-contributor-free` | listed on the M4 (v2.0.30). Not executed today |
 | Token Harbor DeepSeek `tokenharbor/deepseek-v4.1-flash:free` (Opus-led lane) | **BLOCKED on the M4**: `opencode auth list` shows no Token Harbor login. A Zen `opencode/deepseek-v4.1-flash-free` is listed but untested and unapproved |
-| Claude Opus / Sonnet / Haiku via `claude-route.sh` | INVOCATION VERIFIED (M4) |
+| Claude Opus / Sonnet / Haiku via `claude-route.sh` | INVOCATION VERIFIED (M4, with Opus 5.5). Opus 5.6 UNVERIFIED |
 | Cloud Opus | reviewer only; needs an authorized push (`cloud-opus-invocation.md`) |
 
 **Intel update (2026-11-01, history above preserved).** OpenCode v2.1.2 (binary at `~/.opencode/bin`, not on the default shell PATH): `opencode/glm-5.3-flash-free` and `opencode/deepseek-v4.1-flash-free` INVOCATION VERIFIED; Muse and Space Bunny no longer listed; Token Harbor DeepSeek retired as a route (owner). Codex v0.166.0: `gpt-6.1-terra` listed and INVOCATION VERIFIED.

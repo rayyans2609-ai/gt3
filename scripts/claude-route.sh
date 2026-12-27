@@ -9,7 +9,7 @@
 #   scripts/claude-route.sh -m <model> -r <effort> -s <mode> "<prompt>"
 #   scripts/claude-route.sh -m <model> -r <effort> -s <mode> @path/to/brief.md
 #
-#   model:  claude-opus-5-5 | claude-sonnet-5-5 | claude-haiku-5-5
+#   model:  claude-opus-5-6 | claude-sonnet-5-5 | claude-haiku-5-5
 #   effort: low | medium | high | xhigh | max
 #   mode (required; enforced by Claude Code's own tool and permission controls):
 #     read-only  tools limited to Read, Grep, Glob. Any checkout.
@@ -32,7 +32,7 @@ ROUTE_GUARD_NAME=claude-route
 source "$(dirname "${BASH_SOURCE[0]}")/lib/route-guard.sh"
 
 usage() {
-  echo "Usage: $0 -m <claude-opus-5-5|claude-sonnet-5-5|claude-haiku-5-5> -r <low|medium|high|xhigh|max> -s <read-only|edit|auto> <prompt|@brief-file>" >&2
+  echo "Usage: $0 -m <claude-opus-5-6|claude-sonnet-5-5|claude-haiku-5-5> -r <low|medium|high|xhigh|max> -s <read-only|edit|auto> <prompt|@brief-file>" >&2
   exit 2
 }
 
@@ -50,7 +50,7 @@ done
 shift $((OPTIND - 1))
 
 case "$model" in
-  claude-opus-5-5|claude-sonnet-5-5|claude-haiku-5-5) ;;
+  claude-opus-5-6|claude-sonnet-5-5|claude-haiku-5-5) ;;
   "") echo "claude-route: -m <model> is required (no default is ever assumed)" >&2; usage ;;
   *)  echo "claude-route: unrecognized model '$model' — keep this list synced with docs/ai/claude-cli-invocation.md" >&2; usage ;;
 esac

@@ -2,7 +2,7 @@
 
 Execution layer for **headless Claude Code workers** (Opus, Sonnet, Haiku) launched by any manager, primarily a Codex-native Sol manager (`model-routing.md` §11b). Role and routing policy live in [`model-routing.md`](./model-routing.md). Isolation, provenance and host rules live in [`operating-contract.md`](./operating-contract.md) §5–§6. In-session Claude subagents under an Opus manager (the Agent tool) are a different mechanism and are not covered here.
 
-**Status:** verified 2026-10-16 on the M4, Claude Code 2.1.301, claude.ai Pro login, first-party provider. The Intel is unverified. Re-verify `claude --version` and `claude auth status` at session start (see "This file drifts").
+**Status:** verified 2026-10-16 on the M4, Claude Code 2.1.301, claude.ai Pro login, first-party provider. The Intel is unverified. The Opus route moved from 5.5 to `claude-opus-5-6` on 2026-12-27 and is unverified on 5.6: run one trivial `read-only` prompt and check `modelUsage` before relying on it. Re-verify `claude --version` and `claude auth status` at session start (see "This file drifts").
 
 ## Required invocation path: `scripts/claude-route.sh`
 
@@ -13,7 +13,7 @@ scripts/claude-route.sh -m <model> -r <effort> -s <mode> @path/to/brief.md
 
 | Flag | Values | Notes |
 |---|---|---|
-| `-m` | `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` | Full IDs only; aliases are refused. |
+| `-m` | `claude-opus-5-6`, `claude-sonnet-5-5`, `claude-haiku-5-5` | Full IDs only; aliases are refused. |
 | `-r` | `low` `medium` `high` `xhigh` `max` | Passed as `--effort`. Unlike in-session subagents, headless workers **can** set effort per call. |
 | `-s` | `read-only`, `edit`, `auto` | Required. See modes below. |
 | `-R`, `-T` | run id, task id | Optional. Same as `GT3_RUN`/`GT3_TASK`. With a run, the seat guard requires the record to be active on this host, and epoch/configuration come from it. Prefer the flags: a command that starts with the wrapper path matches the Codex project `allow` rule. |
